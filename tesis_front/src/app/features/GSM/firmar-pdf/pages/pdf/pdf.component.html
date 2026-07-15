@@ -1,0 +1,112 @@
+<div class="container-fluid px-0">
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="mb-3">
+                <h5 class="mb-0">Firmar PDF</h5>
+            </div>
+
+            <div class="row g-2 align-items-end mb-3">
+
+                <div class="col-12 col-lg-3">
+                    <label class="form-label mb-1">PDF</label>
+                    <input #fileInput class="form-control" type="file" accept="application/pdf"
+                        (change)="onPickFile($event)" />
+                </div>
+
+                <div class="col-12 col-lg-3">
+                    <label class="form-label mb-1">Certificado (.p12)</label>
+                    <input #p12Input class="form-control" type="file" accept=".p12,.pfx" (change)="onPickP12($event)" />
+                </div>
+
+                <div class="col-12 col-lg-3">
+                    <label class="form-label mb-1">Contraseña:</label>
+                    <input class="form-control" type="password" placeholder="Escribe la contraseña..."
+                        [(ngModel)]="p12Passphrase" />
+                </div>
+
+                <!-- <div class="col-12 col-lg-4 mt-2">
+                    <button class="btn btn-success w-100" (click)="firmarPruebaEnv()" [disabled]="!file || loadingSign">
+                        <span style="font-size: 12px;">
+                            Prueba firma desarrollador
+                        </span>
+                    </button>
+                </div> -->
+
+                <div class="col-12 col-lg-3 mt-2">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary" (click)="signAndDownload()"
+                            [disabled]="!file || !p12File || !p12Passphrase || loadingSign">
+                            <span *ngIf="loadingSign" class="spinner-border spinner-border-sm me-2"></span>
+                            {{ loadingSign ? 'Firmando...' : 'Firmar y descargar' }}
+                        </button>
+
+                        <button class="btn btn-outline-danger" (click)="limpiarPdf()"
+                            [disabled]="!file && !p12File && !p12Passphrase">
+                            <i class="bi bi-trash me-1"></i>
+                            Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="d-flex align-items-center gap-2 mt-1">
+                        <i class="bi bi-info-circle text-primary"></i>
+                        <small class="text-muted">
+                            Haz clic en el PDF para escoger la posición de la firma
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div *ngIf="file" class="alert alert-light border py-2 mb-3">
+                <div class="d-flex flex-wrap gap-3">
+                    <div>
+                        <span class="text-muted">Archivo:</span>
+                        <strong>{{ file.name }}</strong>
+                    </div>
+                    <div *ngIf="p12File">
+                        <span class="text-muted">Certificado:</span>
+                        <strong>{{ p12File.name }}</strong>
+                    </div>
+                    <div>
+                        <span class="text-muted">Posición:</span>
+                        <strong>{{ rectInfo }}</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border rounded-3 p-3 bg-body-tertiary">
+
+                <div class="text-center mb-3">
+                    <div class="fw-semibold text-primary">
+                        Haz clic EXACTAMENTE donde deseas colocar la firma
+                    </div>
+                    <small class="text-muted">
+                        Puedes firmar en cualquier parte del documento
+                    </small>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                    <div class="border rounded-3 bg-white shadow-sm p-2 position-relative">
+
+                        <div *ngIf="loadingPdf"
+                            class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center bg-white"
+                            style="opacity: 0.85; z-index: 10;">
+                            <div class="spinner-border" role="status"></div>
+                            <small class="text-muted mt-2">Cargando PDF...</small>
+                        </div>
+
+                        <canvas #canvas (click)="onCanvasClick($event)" class="d-block"
+                            style="cursor: crosshair;"></canvas>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

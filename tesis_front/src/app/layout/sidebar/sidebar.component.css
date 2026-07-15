@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+}
+
+:host,
+html,
+body {
+    height: 100%;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    /* overflow: hidden; */
+    /* comenta o elimina esta línea */
+    overflow: auto;
+    /* opcional, si quieres ser explícito */
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Header fijo */
+.app-header {
+    height: 56px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+}
+
+.icon-btn {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.app-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Grid del layout debajo del header */
+.layout {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    background: #f6f7fb;
+    transition: grid-template-columns .25s ease;
+}
+
+/* Sidebar */
+.sidebar {
+    overflow: hidden;
+    height: 100%;
+    background: #1e273b;
+    color: #e2e8f0;
+    border-right: 1px solid #0b1226;
+    transform: translateX(0);
+    transition: transform .25s ease;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    height: 100%;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.menu::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.menu-item {
+    display: block;
+    /* padding: 5px 0px; */
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+}
+
+/* .menu-item:hover,
+.menu-item.active {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+} */
+
+/* Contenido con scroll propio (oculto visualmente) */
+.content {
+    height: 100%;
+    overflow: auto;
+    padding: 16px;
+}
+
+
+/* Colapsado */
+.layout.sidebar-collapsed {
+    grid-template-columns: 0px 1fr;
+}
+
+.layout.sidebar-collapsed .sidebar {
+    transform: translateX(-100%);
+}
+
+/* Móvil: drawer */
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .layout.sidebar-collapsed {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        box-shadow: 2px 0 14px rgba(0, 0, 0, .18);
+        transform: translateX(-100%);
+        z-index: 20;
+    }
+
+    .layout:not(.sidebar-collapsed) .sidebar {
+        transform: translateX(0);
+    }
+}
+
+
+.app-header {
+    height: 56px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+}
+
+.icon-btn {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.menu-parent {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    padding: 8px;
+}
+
+.submenu {
+    margin-left: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.submenu-item {
+    padding: 5px 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.arrow {
+    transition: transform 0.2s ease;
+}
+
+.arrow.open {
+    transform: rotate(180deg);
+}
+
+.submenu-item.active {
+    color: #42a2f0;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: #1e273b !important;
+}
+
+.nav-underline .nav-link {
+    border-bottom: none !important;
+}
+
+.menu-parent i.bi {
+    font-size: 16px;
+    width: 18px;
+    text-align: center;
+    opacity: .95;
+}

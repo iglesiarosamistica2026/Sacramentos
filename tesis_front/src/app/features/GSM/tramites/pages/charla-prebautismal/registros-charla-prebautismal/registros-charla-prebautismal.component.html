@@ -1,0 +1,53 @@
+<div class="mb-2">
+    <div class="row align-items-center g-2">
+        <div class="col-auto">
+            <button class="btn btn-secondary btn-sm" (click)="nuevo()">
+                Nuevo Certificado Charla Bautizo
+            </button>
+        </div>
+
+        <div class="col">
+            <div class="d-flex justify-content-end align-items-center gap-2 flex-wrap">
+
+                <div class="d-flex align-items-center gap-2">
+                    <label class="mb-0"><b>Tipo:</b></label>
+
+                    <select class="form-select form-select-sm" style="width: 160px;" [(ngModel)]="tipo"
+                        (ngModelChange)="aplicarFiltroTipo()">
+                        <option *ngFor="let t of tiposCharla" [ngValue]="t.value">
+                            {{ t.label }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="input-group" style="max-width: 450px; min-width: 450px;">
+                    <input type="text" class="form-control" placeholder="Buscar bautizado / padres / padrinos..."
+                        [(ngModel)]="searchTerm" (keyup.enter)="buscar()" />
+
+                    <button class="btn btn-primary" type="button" (click)="buscar()" [disabled]="loading"
+                        title="Buscar">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-1"></span>
+                        <i *ngIf="!loading" class="bi bi-search"></i>
+                    </button>
+
+                    <button *ngIf="searchTerm.trim().length > 0" class="btn btn-outline-secondary" type="button"
+                        (click)="limpiarBusqueda()" [disabled]="loading" title="Limpiar búsqueda">
+                        <i class="bi bi-x-circle"></i>
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <app-tabla-registros [data]="dataCertificados" [loading]="loading" [displayedColumns]="columnas"
+        [columnLabels]="columnLabels" [showExportPdf]="true" [totalRecords]="totalRecords" [pageIndex]="pageIndex"
+        [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions" (pageChange)="onPageChange($event)"
+        (editar)="editar($event)" (eliminar)="eliminar($event)" (verPdf)="verPdfRow($event)"
+        (descargarPdf)="descargarPdfRow($event)">
+    </app-tabla-registros>
+</div>

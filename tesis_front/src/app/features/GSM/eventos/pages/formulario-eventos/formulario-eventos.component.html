@@ -1,0 +1,62 @@
+<div>
+    <h5 class="d-flex justify-content-center">
+        {{ esEdicion() ? 'Editar Evento' : 'Nuevo Evento' }}
+    </h5>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+            <form [formGroup]="formularioEvento" (ngSubmit)="agregar()">
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de evento</label>
+                            <select class="form-select" formControlName="tipo_evento">
+                                <option value="">Seleccione un tipo</option>
+                                <option *ngFor="let t of tiposEvento" [value]="t.codigo">
+                                    {{ t.descripcion }}
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Hora de evento</label>
+                            <input class="form-control" type="time" formControlName="hora_evento" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Grupo</label>
+                            <input class="form-control" type="text" formControlName="grupo" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de evento</label>
+                            <input class="form-control" type="date" formControlName="fecha_evento" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Estado</label>
+                            <input class="form-control" type="text" formControlName="estado" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-2 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="regresar()">
+                        Regresar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        {{ esEdicion() ? 'Actualizar' : 'Agregar' }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="mb-2 d-flex justify-content-between align-items-center">
+    <button class="btn btn-secondary btn-sm" (click)="nuevo()">
+        Nueva Intención de Misa
+    </button>
+
+    <div class="d-flex align-items-center">
+        <button type="button" class="btn btn-outline-danger me-2" (click)="abrirModal()" title="Exportar PDF">
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+        </button>
+        <input type="text" class="form-control me-2" style="min-width: 350px;"
+            placeholder="Buscar por persona que ofrece..." [(ngModel)]="searchTerm" (keyup.enter)="buscar()" />
+
+        <button class="btn btn-primary btn-sm me-2" type="button" (click)="buscar()" [disabled]="loading"
+            title="Buscar">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            <i *ngIf="!loading" class="bi bi-search"></i>
+        </button>
+
+        <button *ngIf="searchTerm.trim().length > 0" class="btn btn-outline-secondary btn-sm" type="button"
+            (click)="limpiarBusqueda()" [disabled]="loading" title="Limpiar">
+            <i class="bi bi-x-circle"></i>
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <app-tabla-registros [data]="dataIntenciones" [loading]="loading" [displayedColumns]="columnas"
+        [columnLabels]="columnLabels" [totalRecords]="totalRecords" [pageIndex]="pageIndex" [pageSize]="pageSize"
+        [pageSizeOptions]="pageSizeOptions" (pageChange)="onPageChange($event)" (editar)="editar($event)"
+        (eliminar)="eliminar($event)">
+    </app-tabla-registros>
+</div>
+
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Intención de misa</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">Fecha de la Misa</label>
+                    <input type="date" class="form-control" [(ngModel)]="fechaSeleccionada"
+                        (change)="prepararPdfDesdeModal()" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Horario de la Misa</label>
+                    <select class="form-select" [(ngModel)]="horarioSeleccionado" (change)="prepararPdfDesdeModal()">
+                        <option value="">Seleccione un horario</option>
+                        <option *ngFor="let horario of horariosMisa" [value]="horario.descripcion">
+                            {{ horario.descripcion }}
+                        </option>
+                    </select>
+                </div>
+
+                <div *ngIf="loading" class="small text-muted">
+                    Cargando información...
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary"
+                    [disabled]="loading || !fechaSeleccionada || !horarioSeleccionado"
+                    (click)="visualizarIntenciones()">
+                    Visualizar
+                </button>
+
+                <button type="button" class="btn btn-success"
+                    [disabled]="loading || !fechaSeleccionada || !horarioSeleccionado" (click)="descargarIntenciones()">
+                    Descargar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,127 @@
+<div>
+    <h5 class="d-flex justify-content-center">
+        {{ esEdicion() ? 'Editar Permiso Bautismal' : 'Nuevo Permiso Bautismal' }}
+    </h5>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+            <form [formGroup]="formularioPermisoButismo" (ngSubmit)="agregar()">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-2">
+                            <label class="form-label">Fecha:</label>
+                            <input class="form-control" type="date" formControlName="fecha_permiso">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-2">
+                            <label class="form-label">Parroco destino:</label>
+                            <div>
+                                <ng-select class="w-100" [items]="ministrosFiltrados" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingMinistros" (search)="buscarMinistro($event.term)"
+                                    placeholder="Escriba nombre o apellido (mín. 3 letras)"
+                                    formControlName="parroco_destino">
+                                </ng-select>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-2">
+                            <label class="form-label">Feligres Bautizo:</label>
+                            <div>
+                                <ng-select class="w-100" [items]="feligresBautizo" bindLabel="nombreCompleto"
+                                    bindValue="id" placeholder="Escriba nombre o apellido (mín. 3 letras)"
+                                    [loading]="loadingBautizo" (search)="buscarFeligres($event.term, 'bautizo')"
+                                    formControlName="persona_sacramento1">
+                                </ng-select>
+                            </div>
+                        </div>
+                        <div class="mb-2 ">
+                            <label class="form-label">Nombre del Padre:</label>
+                            <div>
+                                <ng-select class="w-100" [items]="feligresPadre" bindLabel="nombreCompleto"
+                                    bindValue="id" placeholder="Buscar padre (mín. 3 letras)" [loading]="loadingPadre"
+                                    (search)="buscarFeligres($event.term, 'padre')" formControlName="padre1">
+                                </ng-select>
+
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Nombre de la Madre:</label>
+                            <div>
+                                <ng-select class="w-100" [items]="feligresMadre" bindLabel="nombreCompleto"
+                                    bindValue="id" placeholder="Buscar madre (mín. 3 letras)" [loading]="loadingMadre"
+                                    (search)="buscarFeligres($event.term, 'madre')" formControlName="madre1">
+                                </ng-select>
+
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-center mb-1">
+                                <span class="fw-bold">Datos firma</span>
+                            </div>
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Parroco:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="vicario_parroquial">
+                                </div>
+                            </div>
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Pie de firma:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="vicario_episcopal">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-2">
+                            <label class="form-label">Parroquia destino:</label>
+                            <div>
+
+                                <select class="form-select" formControlName="parroquia_destino">
+                                    <option value="">Seleccione parroquia destino...</option>
+                                    <option *ngFor="let p of parroquias" [value]="p.codigo">
+                                        {{ p.descripcion }}
+                                    </option>
+                                </select>
+
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Observacion</label>
+                            <textarea class="form-control rounded" rows="7" formControlName="observacion"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+                <div class="mb-2 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="regresar()">
+                        Regresar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"
+                            aria-hidden="true"></span>
+                        {{ loading ? 'Guardando...' : (esEdicion() ? 'Actualizar' : 'Agregar') }}
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

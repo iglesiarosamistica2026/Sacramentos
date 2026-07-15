@@ -1,0 +1,69 @@
+<div class="card">
+
+    <!-- spinner -->
+    <div class="p-3" *ngIf="loading">
+        <div class="d-flex justify-content-center py-4">
+            <div class="spinner-border" role="status"></div>
+        </div>
+    </div>
+
+    <div class="mat-elevation-z8">
+
+        <div class="table-wrapper">
+            <table mat-table [dataSource]="dataSource">
+
+                <ng-container *ngFor="let col of displayedColumns">
+                    <ng-container *ngIf="col !== 'acciones'" [matColumnDef]="col">
+
+                        <th mat-header-cell *matHeaderCellDef class="fw-bold">
+                            {{ columnLabels[col] || (col | titlecase) }}
+                        </th>
+
+                        <td mat-cell *matCellDef="let element">
+                            {{ element[col] }}
+                        </td>
+
+                    </ng-container>
+                </ng-container>
+
+                <ng-container matColumnDef="acciones">
+                    <th mat-header-cell *matHeaderCellDef class="acciones-col"></th>
+                    <td mat-cell *matCellDef="let row" class="acciones-col">
+                        <div class="d-flex gap-1">
+
+                            <ng-container *ngIf="showExportPdf">
+                                <button type="button" class="btn btn-outline-primary btn-sm" (click)="onVerPdf(row)"
+                                    title="Ver PDF">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+
+                                <button type="button" class="btn btn-outline-danger btn-sm"
+                                    (click)="onDescargarPdf(row)" title="Descargar PDF">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </button>
+                            </ng-container>
+
+                            <button class="btn btn-outline-success btn-sm" (click)="onEditar(row)">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+
+                            <button class="btn btn-outline-danger btn-sm" (click)="onEliminar(row)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+
+                        </div>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+            </table>
+        </div>
+
+        <mat-paginator [length]="totalRecords" [pageIndex]="pageIndex" [pageSize]="pageSize"
+            [pageSizeOptions]="pageSizeOptions" (page)="onPaginator($event)" showFirstLastButtons>
+        </mat-paginator>
+
+    </div>
+</div>

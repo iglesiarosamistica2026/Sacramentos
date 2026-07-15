@@ -1,0 +1,82 @@
+<header class="app-header d-flex justify-content-between align-items-center px-3">
+    <div class="d-flex align-items-center gap-2">
+        <button class="icon-btn" (click)="alternarMenuLateral()" aria-label="Alternar menú lateral"
+            [attr.aria-expanded]="menuAbierto">
+            ☰
+        </button>
+        <h1 class="app-title mb-0">Sacramentos</h1>
+    </div>
+
+    <div>
+        <ul class="nav nav-underline">
+            <li class="nav-item" *ngFor="let mod of modulos">
+                <a class="nav-link" (click)="cambiarModulo(mod.key)" [ngClass]="{ 'active': moduloActivo === mod.key }"
+                    href="javascript:void(0)">
+                    {{ mod.label }}
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div>
+        <button class="btn btn-outline-primary" (click)="irAlMain()">
+            <i class="bi bi-house"></i> Panel Principal
+        </button>
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" type="button" id="userMenu"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle fs-5"></i>
+            <span>{{ usuario || 'Usuario' }} /{{ rolUsuario }}</span>
+
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+            <li>
+                <a class="dropdown-item d-flex align-items-center gap-2" href="#"
+                    (click)="cerrarSesion(); $event.preventDefault()">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Cerrar sesión
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</header>
+
+<div class="layout" [class.sidebar-collapsed]="!menuAbierto">
+    <aside class="sidebar" aria-label="Menú lateral">
+        <nav class="menu">
+            <div *ngFor="let item of menuActual" class="menu-item ms-2">
+                <div *ngIf="item.children; else enlaceSimple" class="menu-parent" (click)="alternarSubmenu(item.texto)">
+
+                    <div class="d-flex align-items-center gap-2">
+                        <i *ngIf="item.icon" class="bi" [ngClass]="item.icon"></i>
+                        <span>{{ item.texto }}</span>
+                    </div>
+
+                    <span class="arrow" [class.open]="menuActivo === item.texto">
+                        <i class="bi bi-caret-down-fill" style="font-size: 12px;"></i>
+                    </span>
+                </div>
+
+                <div class="submenu" *ngIf="menuActivo === item.texto">
+                    <a *ngFor="let sub of item.children" [routerLink]="sub.ruta" class="submenu-item"
+                        [class.active]="estaActivoSubmenu(sub)">
+                        {{ sub.texto }}
+                    </a>
+
+                </div>
+                <ng-template #enlaceSimple>
+                    <a [routerLink]="item.ruta" routerLinkActive="active">
+                        {{ item.texto }}
+                    </a>
+                </ng-template>
+
+            </div>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <router-outlet></router-outlet>
+    </main>
+</div>

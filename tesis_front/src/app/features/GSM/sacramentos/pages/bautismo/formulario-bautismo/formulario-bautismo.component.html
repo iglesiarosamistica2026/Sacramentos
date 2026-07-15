@@ -1,0 +1,310 @@
+<div>
+    <h5 class="d-flex justify-content-center">
+        {{ esEdicion() ? 'Editar Bautizo' : 'Nuevo Sacramento de Bautizo' }}
+    </h5>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body mt-3">
+            <form [formGroup]="formularioBautismo" (ngSubmit)="agregar()">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Fecha:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="date" formControlName="fecha_sacramento">
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Lugar de Bautizo:</label>
+                            <div class="col-8">
+                                <select class="form-select" formControlName="lugar_sacramento">
+                                    <option value="">Seleccione...</option>
+                                    <option *ngFor="let p of parroquias" [value]="p.codigo">
+                                        {{ p.descripcion }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Nombre del Ministro:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="ministrosFiltrados" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingMinistros" (search)="buscarMinistro($event.term)"
+                                    placeholder="Escriba nombre o apellido (mín. 3 letras)"
+                                    formControlName="ministro_sacramento">
+                                </ng-select>
+
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Ciudad:</label>
+                            <div class="col-8">
+                                <select class="form-select" formControlName="ciudad_sacramento">
+                                    <option value="">Seleccione...</option>
+                                    <option *ngFor="let c of ciudades" [value]="c.codigo">
+                                        {{ c.descripcion }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Provincia:</label>
+                            <div class="col-8">
+                                <select class="form-select" formControlName="provincia_sacramento">
+                                    <option value="">Seleccione...</option>
+                                    <option *ngFor="let p of provincias" [value]="p.codigo">
+                                        {{ p.descripcion }}
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="d-flex justify-content-center mb-1">
+                            <span class="fw-bold">Registro parroquial</span>
+                        </div>
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Número:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="text" formControlName="numero">
+                            </div>
+                        </div>
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Tomo:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="text" formControlName="tomo_p">
+                            </div>
+                        </div>
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Página:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="text" formControlName="pagina_p">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="d-flex justify-content-center mb-1">
+                            <span class="fw-bold">Registro civil</span>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Año:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="anio">
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Tomo:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="tomo">
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Página:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="pagina">
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Acta:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="acta">
+                                </div>
+                            </div>
+                            <label class="col-4">Lugar Registro civil:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="text" formControlName="lugar_reg_civil">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Feligres Bautizado:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresBautizado" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingFeligresBautizado"
+                                    (search)="buscarFeligres($event.term, 'bautizado')"
+                                    placeholder="Escriba nombre o apellido (mín. 3 letras)"
+                                    formControlName="persona_sacramento1">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Fecha de Nacimiento:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="text" formControlName="fecha_nac_feligres" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Lugar de Nacimiento:</label>
+                            <div class="col-8">
+                                <input class="form-control" type="text" formControlName="lugar_nac_feligres" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Nombre del Padre:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresPadres" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingPadres"
+                                    (search)="buscarFeligres($event.term, 'padres')" placeholder="Buscar padre"
+                                    formControlName="padre1">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Nombre de la Madre:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresPadres" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingPadres"
+                                    (search)="buscarFeligres($event.term, 'padres')" placeholder="Buscar madre"
+                                    formControlName="madre1">
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Padrino 1:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresPadrinos" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingPadrinos"
+                                    (search)="buscarFeligres($event.term, 'padrinos')" placeholder="Buscar padrino 1"
+                                    formControlName="padrino1">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Padrino 2:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresPadrinos" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingPadrinos"
+                                    (search)="buscarFeligres($event.term, 'padrinos')" placeholder="Buscar padrino 2"
+                                    formControlName="padrino2">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Madrina 1:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresMadrinas" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingMadrinas"
+                                    (search)="buscarFeligres($event.term, 'madrinas')" placeholder="Buscar madrina 1"
+                                    formControlName="madrina1">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 row align-items-center">
+                            <label class="col-4">Madrina 2:</label>
+                            <div class="col-8">
+                                <ng-select class="w-100" [items]="feligresMadrinas" bindLabel="nombreCompleto"
+                                    bindValue="id" [loading]="loadingMadrinas"
+                                    (search)="buscarFeligres($event.term, 'madrinas')" placeholder="Buscar madrina 2"
+                                    formControlName="madrina2">
+                                </ng-select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <hr>
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-center mb-1">
+                                <span class="fw-bold">Nota marginal</span>
+                            </div>
+                            <div class="mb-3 row align-items-center">
+                                <label class="form-label">Detalle:</label>
+                                <textarea class="form-control rounded" rows="2" formControlName="detalle_nm"></textarea>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <div class="d-flex justify-content-center mb-1">
+                                <span class="fw-bold">Datos firma</span>
+                            </div>
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Parroco:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="vicario_parroquial">
+                                </div>
+                            </div>
+                            <div class="mb-3 row align-items-center">
+                                <label class="col-4">Pie de firma:</label>
+                                <div class="col-8">
+                                    <input class="form-control" type="text" formControlName="vicario_episcopal">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="regresar()">Regresar</button>
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                        {{ loading ? 'Guardando...' : (esEdicion() ? 'Actualizar' : 'Agregar') }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

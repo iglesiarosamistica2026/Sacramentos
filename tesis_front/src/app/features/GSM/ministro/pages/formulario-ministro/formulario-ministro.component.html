@@ -1,0 +1,85 @@
+<div>
+    <h5 class="d-flex justify-content-center">
+        {{ esEdicion() ? 'Editar Ministro' : 'Nuevo Ministro' }}
+    </h5>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body mt-5">
+            <form [formGroup]="formularioMinistro" (ngSubmit)="agregar()">
+                <div class="row">
+
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Nombres</label>
+                            <input class="form-control" type="text" formControlName="nombres" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Apellidos</label>
+                            <input class="form-control" type="text" formControlName="apellidos" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Ministro</label>
+                            <select class="form-select" formControlName="tipo_ministro">
+                                <option value="">Seleccione...</option>
+                                <option *ngFor="let c of cargosMinistro" [value]="c.codigo">
+                                    {{ c.descripcion }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de nacimiento</label>
+                            <input class="form-control" type="date" formControlName="fecha_nacimiento"
+                                autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input class="form-control" type="text" formControlName="telefono" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo</label>
+                            <input class="form-control" type="email" formControlName="correo" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Parroquia</label>
+                            <select class="form-select" formControlName="parroquia">
+                                <option value="">Seleccione...</option>
+                                <option *ngFor="let p of parroquias" [value]="p.codigo">
+                                    {{ p.descripcion }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- <div class="mb-3">
+                            <label class="form-label">Firma (nombre archivo / URL)</label>
+                            <input class="form-control" type="text" formControlName="firma" autocomplete="off">
+                        </div> -->
+                    </div>
+
+                </div>
+
+                <div class="mb-2 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="regresar()">
+                        Regresar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"
+                            aria-hidden="true"></span>
+                        {{ loading ? 'Guardando...' : (esEdicion() ? 'Actualizar' : 'Agregar') }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

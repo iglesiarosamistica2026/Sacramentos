@@ -1,0 +1,95 @@
+<div>
+    <h5 class="d-flex justify-content-center">
+        {{ esEdicion() ? 'Editar Usuario' : 'Nuevo Usuario' }}
+    </h5>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body mt-4">
+
+            <form [formGroup]="formularioUsuario" (ngSubmit)="guardar()">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input class="form-control" type="text" formControlName="nombre" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Correo</label>
+                            <input class="form-control" type="email" formControlName="correo" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">Rol</label>
+                            <ng-select class="w-100" [items]="roles" placeholder="Seleccione rol" formControlName="rol">
+                            </ng-select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                {{ esEdicion() ? 'Nueva contraseña' : 'Contraseña' }}
+                            </label>
+
+                            <div class="input-group">
+                                <input class="form-control" [type]="mostrarPass ? 'text' : 'password'"
+                                    formControlName="contrasena" autocomplete="new-password"
+                                    [placeholder]="esEdicion() ? '' : ''">
+
+                                <button type="button" class="btn btn-outline-secondary"
+                                    (click)="mostrarPass = !mostrarPass">
+                                    <i class="bi" [ngClass]="mostrarPass ? 'bi-eye-slash' : 'bi-eye'"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                {{ esEdicion() ? 'Confirmar nueva contraseña ' : 'Confirmar contraseña' }}
+                            </label>
+
+                            <div class="input-group">
+                                <input class="form-control" [type]="mostrarConfirm ? 'text' : 'password'"
+                                    formControlName="confirmarContrasena" autocomplete="new-password">
+
+                                <button type="button" class="btn btn-outline-secondary"
+                                    (click)="mostrarConfirm = !mostrarConfirm">
+                                    <i class="bi" [ngClass]="mostrarConfirm ? 'bi-eye-slash' : 'bi-eye'"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-2 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="regresar()">
+                        Regresar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                        {{ loading ? 'Guardando...' : (esEdicion() ? 'Actualizar' : 'Agregar') }}
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

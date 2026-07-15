@@ -1,0 +1,97 @@
+<div>
+    <h5 class="d-flex justify-content-center">
+        {{ esEdicion() ? 'Editar Feligres' : 'Nuevo Feligres' }}
+    </h5>
+</div>
+
+
+<div class="col-lg-12">
+    <div class="card ">
+        <div class="card-body mt-5">
+            <form [formGroup]="formularioFeligres" (ngSubmit)="agregar()">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Nombres</label>
+                            <input class="form-control" type="text" formControlName="nombres" autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Apellidos</label>
+                            <input class="form-control" type="text" formControlName="apellidos" autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Cédula</label>
+                            <input class="form-control" type="text" formControlName="cedula" autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Fecha de nacimiento</label>
+                            <input class="form-control" type="date" formControlName="fecha_nacimiento"
+                                autocomplete="off">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Ciudad de nacimiento</label>
+                            <select class="form-select" formControlName="ciudad_nacimiento">
+                                <option value="">Seleccione...</option>
+                                <option *ngFor="let c of cantones" [value]="c.codigo">
+                                    {{ c.descripcion }}
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="mb-3">
+                            <label class="form-label">Domicilio</label>
+                            <input class="form-control" type="text" formControlName="domicilio" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Correo</label>
+                            <input class="form-control" type="email" formControlName="correo" autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Localidad de nacimiento</label>
+                            <input class="form-control" type="text" formControlName="localidad_Nacimiento"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Sexo</label>
+                            <select class="form-select" formControlName="sexo">
+                                <option value="">Seleccione...</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nacionalidad</label>
+                            <select class="form-select" formControlName="nacionalidad">
+                                <option value="">Seleccione...</option>
+                                <option *ngFor="let n of nacionalidades" [value]="n.codigo">
+                                    {{ n.descripcion }}
+                                </option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mb-2 d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary btn-sm" (click)="regresar()">
+                        Regresar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="loading">
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status"
+                            aria-hidden="true"></span>
+                        {{ loading ? 'Guardando...' : (esEdicion() ? 'Actualizar' : 'Agregar') }}
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

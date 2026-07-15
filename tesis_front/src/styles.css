@@ -1,0 +1,60 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+.mat-elevation-z8 {
+    box-shadow: none !important;
+}
+
+.cdk-overlay-container {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    pointer-events: none;
+}
+
+.cdk-global-overlay-wrapper {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.cdk-overlay-pane {
+    position: absolute;
+    pointer-events: auto;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+/* .table-wrapper table {
+    min-width: 1200px;
+} */
+
+.acciones-col {
+    position: sticky;
+    right: 0;
+    background: white;
+    z-index: 2;
+}
+
+.mat-mdc-cell.acciones-col,
+.mat-mdc-header-cell.acciones-col {
+    position: sticky !important;
+    right: 0;
+    background: white;
+    z-index: 5;
+}
+
+input[readonly] {
+    background-color: #e9ecef !important;
+    cursor: not-allowed;
+    color: #495057;
+}

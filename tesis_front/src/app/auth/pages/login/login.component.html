@@ -1,0 +1,50 @@
+<div class="container-fluid login-page">
+    <div class="row vh-100 d-flex justify-content-center align-items-center">
+        <div class="col-12 col-sm-8 col-md-6 col-lg-4 col-xl-3 login-box p-4 rounded shadow text-center">
+
+            <img src="./assets/img/logo.jpg" width="120" height="120" />
+            <h3 class="fw-bold m-0 p-0">Bienvenido</h3>
+
+            <div class="text-start">
+                <form [formGroup]="formularioLogin" (ngSubmit)="iniciarSesion()">
+                    <div class="mb-3">
+                        <label for="usuario" class="form-label fw-bold">Usuario</label>
+                        <input type="text" class="form-control" id="usuario" formControlName="usuario"
+                            placeholder="Ingrese su usuario" />
+                        <div *ngIf="formularioLogin.get('usuario')?.invalid && formularioLogin.get('usuario')?.touched"
+                            class="text-danger">
+                            <small *ngIf="formularioLogin.get('usuario')?.errors?.['required']">
+                                El usuario es obligatorio.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Contraseña</label>
+                        <div class="input-group">
+                            <input class="form-control" [type]="verContrasena ? 'text' : 'password'"
+                                formControlName="password" placeholder="Ingrese su contraseña" autocomplete="off" />
+                            <button type="button" class="input-group-text" (click)="alternarVisibilidadContrasena()">
+                                <i class="bi" [ngClass]="verContrasena ? 'bi-eye-slash' : 'bi-eye'"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="formularioLogin.get('password')?.invalid && formularioLogin.get('password')?.touched"
+                            class="text-danger">
+                            <small *ngIf="formularioLogin.get('password')?.errors?.['required']">
+                                La contraseña es obligatoria.
+                            </small>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit" [disabled]="cargando">
+                        {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+                    </button>
+
+                </form>
+
+                <div *ngIf="errorAutenticacion" class="text-danger mt-3 text-center">
+                    <small>{{ errorAutenticacion }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

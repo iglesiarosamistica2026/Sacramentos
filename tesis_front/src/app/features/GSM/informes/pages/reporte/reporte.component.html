@@ -1,0 +1,65 @@
+<div>
+    <h5 class="d-flex justify-content-center">Nuevo reporte de sacramentos</h5>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+
+            <form [formGroup]="form" (ngSubmit)="exportarExcel()">
+                <div class="row">
+
+                    <div class="col-lg-6">
+                        <label class="form-label">Tipo</label>
+                        <select class="form-select" formControlName="tipo">
+                            <option value="">Seleccione...</option>
+                            <option *ngFor="let t of tipos" [value]="t.value">
+                                {{ t.label }}
+                            </option>
+                        </select>
+
+                        <small class="text-danger"
+                            *ngIf="form.get('tipo')?.touched && form.get('tipo')?.hasError('required')">
+                            El tipo es obligatorio
+                        </small>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="row">
+                            <div class="mb-3 col-6">
+                                <label class="form-label">Fecha inicio</label>
+                                <input class="form-control" type="date" formControlName="fechaInicio"
+                                    autocomplete="off">
+                                <small class="text-danger"
+                                    *ngIf="form.get('fechaInicio')?.touched && form.get('fechaInicio')?.hasError('required')">
+                                    Fecha inicio obligatoria
+                                </small>
+                            </div>
+
+                            <div class="mb-3 col-6">
+                                <label class="form-label">Fecha final</label>
+                                <input class="form-control" type="date" formControlName="fechaFin" autocomplete="off">
+                                <small class="text-danger"
+                                    *ngIf="form.get('fechaFin')?.touched && form.get('fechaFin')?.hasError('required')">
+                                    Fecha final obligatoria
+                                </small>
+                            </div>
+                        </div>
+
+                        <small class="text-danger" *ngIf="form.touched && form.errors?.['rangoInvalido']">
+                            La fecha inicio no puede ser mayor a la fecha final
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary btn-sm" [disabled]="loading">
+                        {{ loading ? 'Generando...' : 'Exportar Excel' }}
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
